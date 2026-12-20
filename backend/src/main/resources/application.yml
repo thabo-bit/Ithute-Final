@@ -1,0 +1,51 @@
+server:
+  port: ${PORT:8080}
+  connection-timeout: 180s
+  tomcat:
+    max-swallow-size: -1
+    max-http-form-post-size: 165MB
+    connection-timeout: 180000
+  servlet:
+    multipart:
+      max-file-size: 150MB
+      max-request-size: 160MB
+      file-size-threshold: 2MB
+
+spring:
+  application:
+    name: ithuteng-lms-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ithuteng_lms}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGIN:http://localhost:3000,http://127.0.0.1:3000}
+  jwt:
+    secret: ${JWT_SECRET}
+    access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:86400}
+    refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:604800}
+    cookie-secure: ${COOKIE_SECURE:false}
+  admin:
+    bootstrap-email: ${ADMIN_BOOTSTRAP_EMAIL:admin@ithuteng.co.za}
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
+  supabase:
+    url: ${SUPABASE_URL}
+    service-key: ${SUPABASE_SERVICE_KEY}
+    materials-bucket: ${SUPABASE_MATERIALS_BUCKET:materials}
+    videos-bucket: ${SUPABASE_VIDEOS_BUCKET:videos}
+    public-buckets: ${SUPABASE_PUBLIC_BUCKETS:true}
